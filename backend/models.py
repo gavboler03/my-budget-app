@@ -8,7 +8,9 @@ class User(Base):
     __tablename__ = "Users"
 
     id: Mapped[int] = mapped_column(primary_key=True, index=True)
+    username: Mapped[str] = mapped_column(String(25))
     email: Mapped[str] = mapped_column(String(250))
+    hashed_password: Mapped[str] = mapped_column(String(250))
 
 
 class LineItem(Base):
